@@ -1,5 +1,7 @@
 # SaberLyrics
 
+![SaberLyrics during a song: the current line fills in word by word while the lines roll past on a drum above the note highway](assets/demo.webp)
+
 Synced lyrics floating above the Beat Saber note highway, styled after Apple Music:
 big bold text, the current line bright and in focus, words lighting up as they are sung,
 past and upcoming lines dimmed and slightly blurred, a springy scroll where lower lines
@@ -7,6 +9,8 @@ follow a beat later, and three breathing dots during instrumental breaks.
 
 When the lyrics mark them, background vocals unfold in smaller text under the current
 line and light up on their own timing, and a duet's second singer is drawn on the right.
+
+![A duet: the second singer's lines sit on the right, the first singer's on the left](assets/duet.png)
 
 Built for Beat Saber 1.47.0 (PC) with BSIPA 4.3.8. No other mods needed.
 
