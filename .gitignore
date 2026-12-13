@@ -1,0 +1,14 @@
+# Build output
+bin/
+obj/
+*.user
+.vs/
+.idea/
+.vscode/
+
+# Your local Beat Saber path (see Directory.Build.props)
+BeatSaberDir.user.props
+
+# Recorded LRCLIB/LastWave responses used by the tests: they contain song lyrics,
+# which belong to their rights holders, so they stay out of the repository.
+SaberLyrics.Tests/Data/

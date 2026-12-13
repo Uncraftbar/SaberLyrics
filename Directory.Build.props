@@ -1,0 +1,23 @@
+<Project>
+  <!--
+    Where Beat Saber (with BSIPA) is installed. The first of these that is set wins:
+      1. dotnet build -p:BeatSaberDir="/path/to/Beat Saber"
+      2. a BeatSaberDir environment variable
+      3. a BeatSaberDir.user.props file next to this one (git-ignored), containing:
+         <Project><PropertyGroup><BeatSaberDir>/path/to/Beat Saber</BeatSaberDir></PropertyGroup></Project>
+      4. the usual Steam locations on Windows and Linux, found automatically
+  -->
+  <Import Project="$(MSBuildThisFileDirectory)BeatSaberDir.user.props"
+          Condition="'$(BeatSaberDir)' == '' and Exists('$(MSBuildThisFileDirectory)BeatSaberDir.user.props')" />
+
+  <PropertyGroup Condition="'$(BeatSaberDir)' == ''">
+    <BeatSaberDir Condition="Exists('$(MSBuildProgramFiles32)\Steam\steamapps\common\Beat Saber\Beat Saber_Data')">$(MSBuildProgramFiles32)\Steam\steamapps\common\Beat Saber</BeatSaberDir>
+    <BeatSaberDir Condition="'$(BeatSaberDir)' == '' and Exists('$(HOME)/.local/share/Steam/steamapps/common/Beat Saber/Beat Saber_Data')">$(HOME)/.local/share/Steam/steamapps/common/Beat Saber</BeatSaberDir>
+    <BeatSaberDir Condition="'$(BeatSaberDir)' == '' and Exists('$(HOME)/.steam/steam/steamapps/common/Beat Saber/Beat Saber_Data')">$(HOME)/.steam/steam/steamapps/common/Beat Saber</BeatSaberDir>
+  </PropertyGroup>
+
+  <Target Name="CheckBeatSaberDir" BeforeTargets="PrepareForBuild;GetReferenceAssemblyPaths;ResolveAssemblyReferences">
+    <Error Condition="'$(BeatSaberDir)' == '' or !Exists('$(BeatSaberDir)/Beat Saber_Data/Managed')"
+           Text="Beat Saber not found (BeatSaberDir='$(BeatSaberDir)'). Point BeatSaberDir at your Beat Saber folder with BSIPA installed; see Directory.Build.props for the ways to set it." />
+  </Target>
+</Project>

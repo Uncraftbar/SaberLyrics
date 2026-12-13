@@ -1,0 +1,63 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>SaberLyrics</AssemblyName>
+    <RootNamespace>SaberLyrics</RootNamespace>
+    <Version>0.1.0</Version>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <Deterministic>true</Deterministic>
+    <DebugType>portable</DebugType>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS0649;MSB3277</NoWarn>
+    <GameManaged>$(BeatSaberDir)/Beat Saber_Data/Managed</GameManaged>
+
+    <!-- Compile against the game's own runtime libraries (Unity 6 Mono), so APIs match exactly and no NuGet downloads are needed. -->
+    <FrameworkPathOverride Condition="'$(FrameworkPathOverride)' == ''">$(GameManaged)</FrameworkPathOverride>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+
+    <!-- Copy the built DLL into the game's Plugins folder. -->
+    <CopyToPlugins Condition="'$(CopyToPlugins)' == ''">true</CopyToPlugins>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="manifest.json" LogicalName="SaberLyrics.manifest.json" />
+    <EmbeddedResource Include="Resources/InterDisplay-Bold.ttf" LogicalName="SaberLyrics.Resources.InterDisplay-Bold.ttf" />
+    <EmbeddedResource Include="Resources/Inter-LICENSE.txt" LogicalName="SaberLyrics.Resources.Inter-LICENSE.txt" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="netstandard" HintPath="$(GameManaged)/netstandard.dll" Private="false" />
+    <Reference Include="IPA.Loader" HintPath="$(GameManaged)/IPA.Loader.dll" Private="false" />
+    <Reference Include="Main" HintPath="$(GameManaged)/Main.dll" Private="false" />
+    <Reference Include="DataModels" HintPath="$(GameManaged)/DataModels.dll" Private="false" />
+    <Reference Include="BeatmapCore" HintPath="$(GameManaged)/BeatmapCore.dll" Private="false" />
+    <Reference Include="GameplayCore" HintPath="$(GameManaged)/GameplayCore.dll" Private="false" />
+    <Reference Include="HMLib" HintPath="$(GameManaged)/HMLib.dll" Private="false" />
+    <Reference Include="BGLib.AppFlow" HintPath="$(GameManaged)/BGLib.AppFlow.dll" Private="false" />
+    <Reference Include="BGLib.UnityExtension" HintPath="$(GameManaged)/BGLib.UnityExtension.dll" Private="false" />
+    <Reference Include="BGLib.DotnetExtension" HintPath="$(GameManaged)/BGLib.DotnetExtension.dll" Private="false" />
+    <Reference Include="Zenject" HintPath="$(GameManaged)/Zenject.dll" Private="false" />
+    <Reference Include="Zenject-usage" HintPath="$(GameManaged)/Zenject-usage.dll" Private="false" />
+    <Reference Include="Newtonsoft.Json" HintPath="$(GameManaged)/Newtonsoft.Json.dll" Private="false" />
+    <Reference Include="Unity.TextMeshPro" HintPath="$(GameManaged)/Unity.TextMeshPro.dll" Private="false" />
+    <Reference Include="UnityEngine" HintPath="$(GameManaged)/UnityEngine.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(GameManaged)/UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="UnityEngine.AudioModule" HintPath="$(GameManaged)/UnityEngine.AudioModule.dll" Private="false" />
+    <Reference Include="UnityEngine.TextRenderingModule" HintPath="$(GameManaged)/UnityEngine.TextRenderingModule.dll" Private="false" />
+    <Reference Include="UnityEngine.TextCoreFontEngineModule" HintPath="$(GameManaged)/UnityEngine.TextCoreFontEngineModule.dll" Private="false" />
+    <Reference Include="UnityEngine.TextCoreTextEngineModule" HintPath="$(GameManaged)/UnityEngine.TextCoreTextEngineModule.dll" Private="false" />
+    <Reference Include="UnityEngine.UnityWebRequestModule" HintPath="$(GameManaged)/UnityEngine.UnityWebRequestModule.dll" Private="false" />
+    <Reference Include="UnityEngine.UI" HintPath="$(GameManaged)/UnityEngine.UI.dll" Private="false" />
+    <Reference Include="UnityEngine.XRModule" HintPath="$(GameManaged)/UnityEngine.XRModule.dll" Private="false" />
+    <Reference Include="UnityEngine.UIModule" HintPath="$(GameManaged)/UnityEngine.UIModule.dll" Private="false" />
+  </ItemGroup>
+
+  <Target Name="CopyToPlugins" AfterTargets="Build" Condition="'$(CopyToPlugins)' == 'true' and Exists('$(BeatSaberDir)/Plugins')">
+    <Copy SourceFiles="$(TargetPath);$(TargetDir)$(TargetName).pdb" DestinationFolder="$(BeatSaberDir)/Plugins" />
+    <Message Importance="high" Text="Copied $(TargetFileName) to $(BeatSaberDir)/Plugins" />
+  </Target>
+
+</Project>

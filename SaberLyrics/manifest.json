@@ -1,0 +1,12 @@
+{
+  "$schema": "https://raw.githubusercontent.com/bsmg/BSIPA-MetadataFileSchema/master/Schema.json",
+  "id": "SaberLyrics",
+  "name": "SaberLyrics",
+  "author": "Uncraftbar",
+  "version": "0.1.0",
+  "description": "Synced lyrics floating above the note highway, styled after Apple Music. Uses word timing when available. Lyrics come from LRCLIB (lrclib.net), LastWave Lyrics (clashgram.org) or your own .lrc files.",
+  "gameVersion": "1.47.0",
+  "dependsOn": {
+    "BSIPA": "^4.3.0"
+  }
+}
