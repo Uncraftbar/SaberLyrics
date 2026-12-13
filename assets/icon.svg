@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#181a33"/>
+      <stop offset="1" stop-color="#0a0b16"/>
+    </linearGradient>
+    <radialGradient id="red" cx="0.12" cy="0.1" r="0.8">
+      <stop offset="0" stop-color="#ff2d55" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#ff2d55" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blue" cx="0.92" cy="0.95" r="0.85">
+      <stop offset="0" stop-color="#2f80ff" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#2f80ff" stop-opacity="0"/>
+    </radialGradient>
+    <!-- the word being sung: lit on the left, still dim on the right -->
+    <linearGradient id="sweep" gradientUnits="userSpaceOnUse" x1="226" y1="0" x2="330" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#ffffff"/>
+      <stop offset="0.72" stop-color="#ffffff" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.32"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-80%" width="160%" height="260%">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="2.4"/></filter>
+    <clipPath id="round"><rect width="512" height="512" rx="112"/></clipPath>
+  </defs>
+  <g clip-path="url(#round)">
+    <rect width="512" height="512" fill="url(#bg)"/>
+    <rect width="512" height="512" fill="url(#red)"/>
+    <rect width="512" height="512" fill="url(#blue)"/>
+
+    <!-- previous line, rolled back and faint -->
+    <g fill="#ffffff" opacity="0.26" filter="url(#soft)">
+      <rect x="92" y="150" width="104" height="28" rx="14"/>
+      <rect x="208" y="150" width="128" height="28" rx="14"/>
+    </g>
+
+    <!-- current line: first word sung, second being sung, third waiting -->
+    <g filter="url(#glow)">
+      <rect x="92" y="222" width="122" height="58" rx="29" fill="#ffffff"/>
+      <rect x="226" y="222" width="104" height="58" rx="29" fill="url(#sweep)"/>
+      <rect x="342" y="222" width="78" height="58" rx="29" fill="#ffffff" opacity="0.32"/>
+    </g>
+
+    <!-- upcoming lines, fading toward the bottom -->
+    <g fill="#ffffff" opacity="0.3" filter="url(#soft)">
+      <rect x="92" y="322" width="88" height="32" rx="16"/>
+      <rect x="192" y="322" width="140" height="32" rx="16"/>
+      <rect x="344" y="322" width="54" height="32" rx="16"/>
+    </g>
+    <g fill="#ffffff" opacity="0.13" filter="url(#soft)">
+      <rect x="92" y="384" width="120" height="24" rx="12"/>
+      <rect x="224" y="384" width="76" height="24" rx="12"/>
+    </g>
+  </g>
+</svg>
